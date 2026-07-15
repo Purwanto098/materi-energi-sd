@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran: Energi di Sekitar Kita</title>
+    <style>
+        /* --- GAYA TAMPILAN DASAR (CSS) --- */
+        :root {
+            --primary-color: #2e7d32; /* Hijau alam */
+            --secondary-color: #1565c0; /* Biru edukasi */
+            --accent-color: #f57c00; /* Oranye energi */
+            --bg-color: #f4f7f6;
+            --text-color: #2c3e50;
+            --success-color: #2e7d32;
+            --danger-color: #c62828;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1b5e20);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            padding: 0 1rem;
+            box-sizing: border-box;
+            flex: 1;
+        }
+
+        /* Sidebar Daftar Isi */
+        .sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .sidebar h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-link {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-link:hover {
+            background-color: #e8f5e9;
+            color: var(--primary-color);
+            padding-left: 20px;
+        }
+
+        .menu-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Sub-menu Materi */
+        .submenu-list {
+            list-style: none;
+            padding-left: 1.5rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .submenu-list.show {
+            display: block;
+        }
+
+        .submenu-link {
+            display: block;
+            padding: 6px 12px;
+            font-size: 0.95rem;
+            color: #555;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .submenu-link:hover, .submenu-link.active {
+            color: var(--secondary-color);
+            background-color: #e3f2fd;
+            padding-left: 18px;
+        }
+
+        /* Area Konten Utama */
+        .content-area {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-content h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #f4f7f6;
+            padding-bottom: 0.8rem;
+        }
+
+        /* TATA LETAK MATERI DENGAN GAMBAR */
+        .materi-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .materi-images-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .image-card {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            padding: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-align: center;
+            color: #444;
+            background-color: #fcfcfc;
+            border-top: 1px solid #eee;
+        }
+
+        .highlight-box {
+            background-color: #f1f8e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        ol {
+            padding-left: 1.2rem;
+        }
+
+        ol li {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .materi-box {
+            padding: 1.5rem;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .bg-matahari { background: linear-gradient(135deg, #ff9800, #f57c00); }
+        .bg-bunyi { background: linear-gradient(135deg, #9c27b0, #7b1fa2); }
+        .bg-listrik { background: linear-gradient(135deg, #0288d1, #01579b); }
+
+        /* --- SENSOR KUIS PILIHAN GANDA --- */
+        .quiz-container {
+            background-color: #fcfcfc;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-item:hover {
+            border-color: var(--secondary-color);
+            background-color: #f0f7ff;
+        }
+
+        .option-item input[type="radio"] {
+            display: none;
+        }
+
+        .check-indicator {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: transparent;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            color: #444;
+        }
+
+        .option-item.correct { border-color: var(--success-color); background-color: #e8f5e9; }
+        .option-item.correct .check-indicator { border-color: var(--success-color); background-color: var(--success-color); color: white; }
+        .option-item.wrong { border-color: var(--danger-color); background-color: #ffebee; }
+        .option-item.wrong .check-indicator { border-color: var(--danger-color); background-color: var(--danger-color); color: white; }
+
+        .feedback-message {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: none;
+        }
+        .feedback-message.show { display: block; }
+
+        /* --- KUIS KEDUA: PASANGKAN GARIS --- */
+        .matching-area {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .line-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .column-left, .column-right {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            z-index: 2;
+        }
+
+        .match-item-left {
+            background-color: white;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .match-item-left img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .match-item-right {
+            background-color: white;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            padding: 20px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1rem;
+            color: var(--text-color);
+            min-height: 80px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .match-item-left:hover, .match-item-right:hover {
+            border-color: var(--secondary-color);
+            transform: scale(1.02);
+        }
+
+        .match-item-left.selected, .match-item-right.selected {
+            border-color: var(--accent-color);
+            background-color: #fffde7;
+            box-shadow: 0 0 10px rgba(245, 124, 0, 0.3);
+        }
+
+        .connector-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .match-item-left .connector-point { right: -6px; }
+        .match-item-right .connector-point { left: -6px; }
+
+        .btn-reset {
+            background-color: #78909c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn-reset:hover { background-color: #546e7a; }
+
+        /* --- POP-UP NOTIFIKASI MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transform: scale(0.7);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounceRotate 1s infinite alternate;
+        }
+
+        @keyframes bounceRotate {
+            0% { transform: translateY(0) rotate(-10deg); }
+            100% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        .modal-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+        }
+
+        .modal-title.wrong-title {
+            color: var(--danger-color);
+        }
+
+        .modal-text {
+            font-size: 1.1rem;
+            color: #555;
+            margin: 0 0 20px 0;
+            line-height: 1.5;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, var(--primary-color), #43a047);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .modal-btn.wrong-btn {
+            background: linear-gradient(135deg, var(--danger-color), #ef5350);
+            box-shadow: 0 4px 10px rgba(198, 40, 40, 0.3);
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f29727;
+            border-radius: 50%;
+            animation: fall 2.5s infinite linear;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); }
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .matching-area { gap: 40px; }
+            .materi-images-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-box" id="modal-content-box">
+            <div class="confetti-wrapper" id="confetti-container">
+                <div class="confetti" style="left: 10%; background-color: #ffeb3b; animation-delay: 0s; animation-duration: 2s;"></div>
+                <div class="confetti" style="left: 30%; background-color: #ff5722; animation-delay: 0.4s; animation-duration: 2.5s;"></div>
+                <div class="confetti" style="left: 50%; background-color: #4caf50; animation-delay: 0.2s; animation-duration: 1.8s;"></div>
+                <div class="confetti" style="left: 70%; background-color: #00bcd4; animation-delay: 0.6s; animation-duration: 2.2s;"></div>
+                <div class="confetti" style="left: 90%; background-color: #e91e63; animation-delay: 0.1s; animation-duration: 2.4s;"></div>
+            </div>
+            
+            <div class="modal-icon" id="modal-icon">🏆</div>
+            <div class="modal-title" id="modal-title">HEBAT SEKALI!</div>
+            <div class="modal-text" id="modal-message">Jawaban kamu betul! Terus pertahankan prestasimu ya! 🌟</div>
+            <button class="modal-btn" id="modal-button" onclick="closeModal()">Luar Biasa!</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>Energi di Sekitar Kita</h1>
+        <p>Media Pembelajaran IPAS Digital - Kelas III SD/MI</p>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Daftar Isi</h2>
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <a class="menu-link active" onclick="showPage('page-welcome', this)">Halaman Utama</a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" onclick="showPage('page-cp', this)">Capaian Pembelajaran</a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" onclick="showPage('page-tp', this)">Tujuan Pembelajaran</a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" id="btn-materi" onclick="toggleMateriMenu(this)">Materi ▾</a>
+                    <ul class="submenu-list" id="materi-submenu">
+                        <li><a class="submenu-link" onclick="showPage('page-matahari', this)">- Energi Matahari</a></li>
+                        <li><a class="submenu-link" onclick="showPage('page-bunyi', this)">- Energi Bunyi</a></li>
+                        <li><a class="submenu-link" onclick="showPage('page-listrik', this)">- Energi Listrik</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" onclick="showPage('page-quiz', this)">KUIS 1: Pilihan Ganda</a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" onclick="showPage('page-quiz2', this)">KUIS 2: Tarik Garis</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="page-welcome" class="page-content active">
+                <h2>Selamat Datang!</h2>
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=600" alt="Anak Sekolah SD Ceria" style="width: 100%; max-height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    Halo anak-anak hebat kelas III! Selamat datang di media pembelajaran interaktif <strong>"Energi di Sekitar Kita"</strong>. 
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    Gunakan menu <strong>Daftar Isi</strong> di sebelah kiri untuk mulai membaca materi dan mencoba kuis interaktif yang seru! Selamat belajar!
+                </p>
+            </section>
+
+            <section id="page-cp" class="page-content">
+                <h2>Capaian Pembelajaran (CP)</h2>
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80&w=600" alt="Siswa SD belajar dengan Guru" style="width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+                <div class="highlight-box">
+                    "Peserta didik mampu menjelaskan sumber dan bentuk energi, serta proses perubahan bentuk energi dalam kehidupan sehari-hari."
+                </div>
+            </section>
+
+            <section id="page-tp" class="page-content">
+                <h2>Tujuan Pembelajaran (TP)</h2>
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=600" alt="Anak SD mengangkat tangan bersemangat" style="width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+                <ol>
+                    <li>Peserta didik mampu mengidentifikasi sumber dan bentuk energi dalam kehidupan sehari-hari.</li>
+                    <li>Peserta didik mampu menganalisis proses perubahan energi dalam kehidupan sehari-hari dengan cermat.</li>
+                    <li>Peserta didik mampu mendeskripsikan jenis-jenis energi yang terdapat dalam kehidupan sehari-hari.</li>
+                </ol>
+            </section>
+
+            <section id="page-matahari" class="page-content">
+                <h2>Energi Matahari</h2>
+                <div class="materi-container">
+                    <div class="materi-box bg-matahari">
+                        <h3 style="margin-top:0;">☀️ Sumber Energi Utama Bumi</h3>
+                        <p style="line-height: 1.6; font-size: 1.1rem; margin-bottom: 0;">
+                            Energi matahari adalah energi yang berasal dari cahaya dan panas yang dipancarkan oleh Matahari. Energi ini menjadi sumber utama bagi kehidupan di Bumi karena mendukung berbagai proses alami seperti fotosintesis dan menjaga suhu planet tetap stabil.
+                        </p>
+                    </div>
+
+                    <div class="materi-images-grid">
+                        <div class="image-card">
+                            <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&q=80&w=400" alt="Anak Bahagia di Bawah Sinar Matahari">
+                            <div class="image-caption">Siswa menikmati hangatnya matahari pagi</div>
+                        </div>
+                        <div class="image-card">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=400" alt="Panel Surya dan Alam">
+                            <div class="image-caption">Matahari sebagai sumber energi alternatif</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-bunyi" class="page-content">
+                <h2>Energi Bunyi</h2>
+                <div class="materi-container">
+                    <div class="materi-box bg-bunyi">
+                        <h3 style="margin-top:0;">🔊 Getaran yang Merambat</h3>
+                        <p style="line-height: 1.6; font-size: 1.1rem; margin-bottom: 0;">
+                            Energi bunyi adalah bentuk energi yang dihasilkan dari getaran suatu benda yang merambat melalui medium seperti udara, air, atau benda padat. Getaran tersebut menciptakan gelombang yang membawa energi dari sumber bunyi ke penerima.
+                        </p>
+                    </div>
+
+                    <div class="materi-images-grid">
+                        <div class="image-card">
+                            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&q=80&w=400" alt="Alat Musik yang Menghasilkan Getaran Bunyi">
+                            <div class="image-caption">Alat musik menghasilkan getaran energi bunyi</div>
+                        </div>
+                        <div class="image-card">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=400" alt="Mic/Siswa Bernyanyi">
+                            <div class="image-caption">Suara manusia merambat melalui udara</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-listrik" class="page-content">
+                <h2>Energi Listrik</h2>
+                <div class="materi-container">
+                    <div class="materi-box bg-listrik">
+                        <h3 style="margin-top:0;">⚡ Aliran Muatan Elektron</h3>
+                        <p style="line-height: 1.6; font-size: 1.1rem; margin-bottom: 0;">
+                            Energi listrik adalah energi yang berasal dari aliran muatan listrik (biasanya elektron) dalam suatu penghantar, seperti kabel. Energi ini bisa digunakan untuk menjalankan berbagai perangkat, mulai dari lampu, televisi, hingga mesin industri.
+                        </p>
+                    </div>
+
+                    <div class="materi-images-grid">
+                        <div class="image-card">
+                            <img src="https://images.unsplash.com/photo-1548345680-f5475ea5df84?auto=format&fit=crop&q=80&w=400" alt="Anak SD belajar dengan laptop">
+                            <div class="image-caption">Listrik menghidupkan laptop untuk belajar</div>
+                        </div>
+                        <div class="image-card">
+                            <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&q=80&w=400" alt="Lampu Bohlam Menyala">
+                            <div class="image-caption">Energi listrik diubah menjadi energi cahaya</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-quiz" class="page-content">
+                <h2>KUIS 1: PILIHAN GANDA</h2>
+                <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">Pilihlah satu jawaban yang paling tepat dengan mengklik pilihan di bawah ini!</p>
+
+                <div class="quiz-container" id="q1-container">
+                    <div class="question-title">1. Energi yang dipancarkan oleh matahari dan sangat berguna untuk proses fotosintesis pada tumbuhan adalah...</div>
+                    <div class="options-list">
+                        <label class="option-item" onclick="checkAnswer('q1', 'A', this)">
+                            <input type="radio" name="q1" value="A">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">A. Energi Bunyi</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q1', 'B', this)">
+                            <input type="radio" name="q1" value="B">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">B. Energi Kimia</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q1', 'C', this)">
+                            <input type="radio" name="q1" value="C">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">C. Energi Matahari</span>
+                        </label>
+                    </div>
+                    <div class="feedback-message" id="q1-feedback"></div>
+                </div>
+
+                <div class="quiz-container" id="q2-container">
+                    <div class="question-title">2. Trompet yang ditiup menghasilkan suara karena udara di dalamnya bergetar. Energi yang dihasilkan adalah...</div>
+                    <div class="options-list">
+                        <label class="option-item" onclick="checkAnswer('q2', 'A', this)">
+                            <input type="radio" name="q2" value="A">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">A. Energi Bunyi</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q2', 'B', this)">
+                            <input type="radio" name="q2" value="B">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">B. Energi Listrik</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q2', 'C', this)">
+                            <input type="radio" name="q2" value="C">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">C. Energi Cahaya</span>
+                        </label>
+                    </div>
+                    <div class="feedback-message" id="q2-feedback"></div>
+                </div>
+
+                <div class="quiz-container" id="q3-container">
+                    <div class="question-title">3. Energi apa yang mengalir di dalam kabel rumah sehingga kita bisa menyalakan kipas angin dan televisi?</div>
+                    <div class="options-list">
+                        <label class="option-item" onclick="checkAnswer('q3', 'A', this)">
+                            <input type="radio" name="q3" value="A">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">A. Energi Panas</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q3', 'B', this)">
+                            <input type="radio" name="q3" value="B">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">B. Energi Listrik</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q3', 'C', this)">
+                            <input type="radio" name="q3" value="C">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">C. Energi Gerak</span>
+                        </label>
+                    </div>
+                    <div class="feedback-message" id="q3-feedback"></div>
+                </div>
+
+                <div class="quiz-container" id="q4-container">
+                    <div class="question-title">4. Ketika kita bertepuk tangan, telapak tangan kita yang saling bertabrakan menghasilkan energi...</div>
+                    <div class="options-list">
+                        <label class="option-item" onclick="checkAnswer('q4', 'A', this)">
+                            <input type="radio" name="q4" value="A">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">A. Energi Bunyi</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q4', 'B', this)">
+                            <input type="radio" name="q4" value="B">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">B. Energi Cahaya</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q4', 'C', this)">
+                            <input type="radio" name="q4" value="C">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">C. Energi Listrik</span>
+                        </label>
+                    </div>
+                    <div class="feedback-message" id="q4-feedback"></div>
+                </div>
+
+                <div class="quiz-container" id="q5-container">
+                    <div class="question-title">5. Kompor gas mengubah energi kimia dari gas elpiji menjadi bentuk energi apa untuk mematangkan masakan ibu?</div>
+                    <div class="options-list">
+                        <label class="option-item" onclick="checkAnswer('q5', 'A', this)">
+                            <input type="radio" name="q5" value="A">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">A. Energi Listrik</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q5', 'B', this)">
+                            <input type="radio" name="q5" value="B">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">B. Energi Bunyi</span>
+                        </label>
+                        <label class="option-item" onclick="checkAnswer('q5', 'C', this)">
+                            <input type="radio" name="q5" value="C">
+                            <span class="check-indicator">✓</span>
+                            <span class="option-text">C. Energi Panas</span>
+                        </label>
+                    </div>
+                    <div class="feedback-message" id="q5-feedback"></div>
+                </div>
+            </section>
+
+            <section id="page-quiz2" class="page-content">
+                <h2>KUIS 2: PERUBAHAN ENERGI</h2>
+                <p style="font-size: 1.05rem;"><strong>Cara Bermain:</strong> Klik satu <strong>Gambar di Kiri</strong>, lalu klik <strong>Teks Perubahan Energi yang Cocok di Kanan</strong> untuk menarik garis lurus.</p>
+                
+                <div class="matching-area" id="matching-area">
+                    <svg class="line-canvas" id="line-canvas"></svg>
+
+                    <div class="column-left">
+                        <div class="match-item-left" id="item-setrika" data-match="setrika" onclick="selectLeft('setrika', this)">
+                            <div style="font-size: 3rem;">🔌</div>
+                            <strong>Setrika Listrik</strong>
+                            <div class="connector-point"></div>
+                        </div>
+                        <div class="match-item-left" id="item-kipas" data-match="kipas" onclick="selectLeft('kipas', this)">
+                            <div style="font-size: 3rem;">🌀</div>
+                            <strong>Kipas Angin</strong>
+                            <div class="connector-point"></div>
+                        </div>
+                        <div class="match-item-left" id="item-bel" data-match="bel" onclick="selectLeft('bel', this)">
+                            <div style="font-size: 3rem;">🔔</div>
+                            <strong>Bel Listrik</strong>
+                            <div class="connector-point"></div>
+                        </div>
+                    </div>
+
+                    <div class="column-right">
+                        <div class="match-item-right" id="ans-gerak" data-match="kipas" onclick="selectRight('kipas', this)">
+                            Energi Listrik menjadi Energi Gerak
+                            <div class="connector-point"></div>
+                        </div>
+                        <div class="match-item-right" id="ans-bunyi" data-match="bel" onclick="selectRight('bel', this)">
+                            Energi Listrik menjadi Energi Bunyi
+                            <div class="connector-point"></div>
+                        </div>
+                        <div class="match-item-right" id="ans-panas" data-match="setrika" onclick="selectRight('setrika', this)">
+                            Energi Listrik menjadi Energi Panas
+                            <div class="connector-point"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button class="btn-reset" onclick="resetMatching()">Ulangi Hubungkan Garis</button>
+                    <p id="match-score-feedback" style="font-weight: bold; font-size: 1.2rem; color: var(--success-color); margin-top: 15px;"></p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Media Pembelajaran IPAS - Kelas III SD/MI</p>
+    </footer>
+
+    <script>
+        /* --- LOGIKA NAVIGASI HALAMAN --- */
+        function showPage(pageId, element) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                if (pageId === 'page-quiz2') {
+                    setTimeout(drawConnectedLines, 100);
+                }
+            }
+
+            const allLinks = document.querySelectorAll('.menu-link, .submenu-link');
+            allLinks.forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+
+            if (!element.classList.contains('submenu-link') && element.id !== 'btn-materi') {
+                document.getElementById('materi-submenu').classList.remove('show');
+                document.getElementById('btn-materi').classList.remove('active');
+            }
+        }
+
+        function toggleMateriMenu(element) {
+            const submenu = document.getElementById('materi-submenu');
+            submenu.classList.toggle('show');
+            const allLinks = document.querySelectorAll('.menu-link');
+            allLinks.forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        /* --- NOTIFIKASI POP-UP MODAL (BENAR / SALAH) --- */
+        function openModal(isCorrect, message) {
+            const titleElem = document.getElementById('modal-title');
+            const iconElem = document.getElementById('modal-icon');
+            const messageElem = document.getElementById('modal-message');
+            const buttonElem = document.getElementById('modal-button');
+            const confettiWrapper = document.getElementById('confetti-container');
+
+            if (isCorrect) {
+                titleElem.innerText = "HEBAT SEKALI!";
+                titleElem.className = "modal-title";
+                iconElem.innerText = "🏆";
+                messageElem.innerText = message;
+                buttonElem.innerText = "Luar Biasa!";
+                buttonElem.className = "modal-btn";
+                confettiWrapper.style.display = 'block'; // Tampilkan kembang api kertas
+            } else {
+                titleElem.innerText = "Coba Lagi, Yuk!";
+                titleElem.className = "modal-title wrong-title";
+                iconElem.innerText = "❌";
+                messageElem.innerText = message;
+                buttonElem.innerText = "Coba Lagi";
+                buttonElem.className = "modal-btn wrong-btn";
+                confettiWrapper.style.display = 'none'; // Sembunyikan kembang api kertas
+            }
+
+            document.getElementById('success-modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.remove('show');
+        }
+
+        /* --- LOGIKA KUIS 1 --- */
+        const correctAnswers = { q1: 'C', q2: 'A', q3: 'B', q4: 'A', q5: 'C' };
+        
+        function checkAnswer(questionId, selectedValue, selectedElement) {
+            const container = document.getElementById(`${questionId}-container`);
+            const feedback = document.getElementById(`${questionId}-feedback`);
+            const siblingOptions = container.querySelectorAll('.option-item');
+            
+            siblingOptions.forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+                opt.querySelector('.check-indicator').textContent = '✓';
+            });
+
+            if (selectedValue === correctAnswers[questionId]) {
+                selectedElement.classList.add('correct');
+                feedback.innerHTML = "🎉 Bagus sekali! Jawaban kamu BENAR.";
+                feedback.className = "feedback-message show";
+                feedback.style.color = "var(--success-color)";
+                
+                setTimeout(() => {
+                    openModal(true, "Jawaban kamu betul! Kamu memahami materi ini dengan sangat hebat! 🥳");
+                }, 400);
+            } else {
+                selectedElement.classList.add('wrong');
+                selectedElement.querySelector('.check-indicator').textContent = '✗';
+                feedback.innerHTML = "⚠️ Sayang sekali, jawaban kurang tepat. Coba lagi, ya!";
+                feedback.className = "feedback-message show";
+                feedback.style.color = "var(--danger-color)";
+
+                setTimeout(() => {
+                    openModal(false, "Aduh, jawabanmu masih kurang tepat. Jangan menyerah, ayo teliti lagi dan coba sekali lagi! 💪🌟");
+                }, 400);
+            }
+        }
+
+        /* --- LOGIKA KUIS 2: PASANGKAN GARIS --- */
+        let selectedLeftId = null;
+        let selectedLeftElem = null;
+        let connections = {}; 
+
+        function selectLeft(id, element) {
+            if (connections[id]) return;
+            document.querySelectorAll('.match-item-left').forEach(el => el.classList.remove('selected'));
+            selectedLeftId = id;
+            selectedLeftElem = element;
+            element.classList.add('selected');
+        }
+
+        function selectRight(id, element) {
+            if (!selectedLeftId || Object.values(connections).includes(id)) return;
+
+            if (selectedLeftId === id) {
+                connections[id] = id; 
+                selectedLeftElem.classList.remove('selected');
+                selectedLeftElem.style.borderColor = 'var(--success-color)';
+                selectedLeftElem.style.backgroundColor = '#e8f5e9';
+                element.style.borderColor = 'var(--success-color)';
+                element.style.backgroundColor = '#e8f5e9';
+
+                drawConnectedLines();
+                checkMatchingScore();
+            } else {
+                element.style.borderColor = 'var(--danger-color)';
+                selectedLeftElem.style.borderColor = 'var(--danger-color)';
+                
+                setTimeout(() => {
+                    openModal(false, "Hubungan garisnya masih keliru, coba cari pasangan energi yang pas ya!");
+                }, 300);
+
+                setTimeout(() => {
+                    if (!connections[selectedLeftId]) {
+                        selectedLeftElem.style.borderColor = '#ddd';
+                    }
+                    element.style.borderColor = '#ddd';
+                }, 800);
+            }
+
+            selectedLeftId = null;
+            selectedLeftElem = null;
+            document.querySelectorAll('.match-item-left').forEach(el => el.classList.remove('selected'));
+        }
+
+        function drawConnectedLines() {
+            const canvas = document.getElementById('line-canvas');
+            const area = document.getElementById('matching-area');
+            const areaRect = area.getBoundingClientRect();
+            canvas.innerHTML = '';
+
+            Object.keys(connections).forEach(key => {
+                const leftEl = document.getElementById(`item-${key}`);
+                const rightEl = document.querySelector(`.match-item-right[data-match="${key}"]`);
+
+                if (leftEl && rightEl) {
+                    const leftDot = leftEl.querySelector('.connector-point').getBoundingClientRect();
+                    const rightDot = rightEl.querySelector('.connector-point').getBoundingClientRect();
+
+                    const x1 = leftDot.left - areaRect.left + 6;
+                    const y1 = leftDot.top - areaRect.top + 6;
+                    const x2 = rightDot.left - areaRect.left + 6;
+                    const y2 = rightDot.top - areaRect.top + 6;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', x1);
+                    line.setAttribute('y1', y1);
+                    line.setAttribute('x2', x2);
+                    line.setAttribute('y2', y2);
+                    line.setAttribute('stroke', 'var(--success-color)');
+                    line.setAttribute('stroke-width', '4');
+                    line.setAttribute('stroke-dasharray', '8,4');
+                    canvas.appendChild(line);
+                }
+            });
+        }
+
+        function checkMatchingScore() {
+            const totalPairs = 3;
+            const connectedCount = Object.keys(connections).length;
+            const feedbackText = document.getElementById('match-score-feedback');
+
+            if (connectedCount === totalPairs) {
+                feedbackText.innerHTML = "🎉 Luar Biasa! Semua perubahan energi sudah terpasang dengan benar!";
+                
+                setTimeout(() => {
+                    openModal(true, "Selamat! Kamu berhasil menghubungkan semua perubahan energi dengan tepat. Nilai kamu sempurna! 💯🏆");
+                }, 600);
+            }
+        }
+
+        function resetMatching() {
+            connections = {};
+            selectedLeftId = null;
+            selectedLeftElem = null;
+
+            document.querySelectorAll('.match-item-left, .match-item-right').forEach(el => {
+                el.style.borderColor = '#ddd';
+                el.style.backgroundColor = 'white';
+                el.classList.remove('selected');
+            });
+
+            document.getElementById('line-canvas').innerHTML = '';
+            document.getElementById('match-score-feedback').innerHTML = '';
+        }
+
+        window.addEventListener('resize', drawConnectedLines);
+    </script>
+</body>
+</html>
